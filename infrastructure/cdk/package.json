@@ -1,0 +1,13 @@
+{
+  "name": "opspilot-infrastructure",
+  "private": true,
+  "version": "0.1.0",
+  "description": "OpsPilot local CDK synthesis scaffold",
+  "scripts": {
+    "synth": "cdk synth --no-lookups",
+    "test": "python -m unittest discover -s tests -v"
+  },
+  "devDependencies": {
+    "aws-cdk": "2.1120.0"
+  }
+}

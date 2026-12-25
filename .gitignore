@@ -1,0 +1,26 @@
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+.aws/
+*.pem
+*.key
+credentials
+config/local.json
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+# Local state and cloud artifacts
+cdk.out/
+node_modules/
+artifacts/
+*.log
+
+# Private context and synthesized infrastructure
+cdk.context.json
+cdk.out.*
+*.tfstate
+*.tfstate.*

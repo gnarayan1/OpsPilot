@@ -1,0 +1,18 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DenyNewAgentModelAndRuntimeWork",
+      "Effect": "Deny",
+      "Action": [
+        "bedrock:InvokeModel*",
+        "bedrock:CreateModelInvocationJob",
+        "bedrock-mantle:CreateInference",
+        "bedrock-agentcore:InvokeAgentRuntime*",
+        "bedrock-agentcore:CreateAgentRuntime",
+        "bedrock-agentcore:CreateAgentRuntimeEndpoint"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

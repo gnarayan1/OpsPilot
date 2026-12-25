@@ -1,0 +1,24 @@
+{
+  "id": "INC-SIM-001",
+  "synthetic": true,
+  "service": "order-service",
+  "symptoms": {
+    "error_rate_percent": 18.4,
+    "p95_latency_ms": 2800
+  },
+  "evidence": [
+    {
+      "type": "log",
+      "message": "Connection timeout from synthetic payment-service"
+    },
+    {
+      "type": "deployment",
+      "message": "Synthetic payment configuration changed"
+    }
+  ],
+  "ground_truth": {
+    "cause": "payment configuration regression",
+    "recommended_action": "simulate rollback",
+    "approval_required": true
+  }
+}
