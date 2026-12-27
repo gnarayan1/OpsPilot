@@ -1,0 +1,16 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "OpsPilot: Debug local agent",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "opspilot",
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "cwd": "${workspaceFolder}",
+      "args": ["--trace"],
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+}

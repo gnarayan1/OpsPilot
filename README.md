@@ -238,3 +238,17 @@ Update this README after each significant milestone; add dated entries to docs/j
 ## IaC and development workflow update (2026-12-25)
 
 Created the initial resource-free Python CDK preview scaffold under infrastructure/cdk with stack boundaries, pinned direct dependencies and a local test. CDK CLI 2.1120.0 and Python CDK dependencies installed; npm lockfile exists and local synthesis verified (zero workload resources). Full Python transitive dependency lock still pending. No bootstrap/deploy has occurred. See [CDK guide](infrastructure/cdk/README.md), [ADR-002](docs/design-decisions/ADR-002-infrastructure-as-code.md), and [development workflow](docs/development-workflow.md). Open OpsPilot itself in VS Code; project AGENTS.md and README carry durable context.
+
+## Phase 1.1 update — Local mock agent harness (2026-12-25)
+A working model-free execution loop is now implemented in `opspilot/`. It invokes four read-only synthetic incident tools via a typed model-adapter contract, enforces a separate allowlist and task scope, limits execution iterations, refuses remediation calls, and writes structured JSONL events when requested. Run from root:
+
+```powershell
+python -m unittest discover -s tests -v
+python -m opspilot --trace
+```
+
+Verified: 12/12 local tests passed (8 harness + 4 budget ledger). The mock demonstration completed with 5 mock model decisions, 4 tool calls and a possible payment configuration regression diagnosis; remediation was only recommended, not carried out. Model inference cost $0. No AWS calls. See [Phase 1.1 notes](docs/phase-1/agent-harness.md). This is a scripted surrogate, not evidence of LLM quality; cloud deployment remains disabled pending Phase 0 verification and owner approval.
+
+For a line-by-line execution and debugging guide, see [Phase 1 code walkthrough](docs/phase-1/code-walkthrough.md).
+
+VS Code: select **OpsPilot: Debug local agent** in Run and Debug, then press F5. The checked-in launch configuration runs the package as a module with the Windows project virtual environment; see the walkthrough for details.
