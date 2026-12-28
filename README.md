@@ -252,3 +252,14 @@ Verified: 12/12 local tests passed (8 harness + 4 budget ledger). The mock demon
 For a line-by-line execution and debugging guide, see [Phase 1 code walkthrough](docs/phase-1/code-walkthrough.md).
 
 VS Code: select **OpsPilot: Debug local agent** in Run and Debug, then press F5. The checked-in launch configuration runs the package as a module with the Windows project virtual environment; see the walkthrough for details.
+
+## Phase 1.2a - Offline Bedrock adapter (2026-12-27, verified 2026-12-28)
+
+Added a Converse-shaped decision adapter, fixture transport, pre-call cost reservation and post-call token reconciliation; the harness retains tool authorization. See [adapter walkthrough](docs/phase-1/bedrock-adapter.md) and [ADR-003](docs/design-decisions/ADR-003-bedrock-adapter.md).
+
+```powershell
+python -m unittest discover -s tests -v
+python -m opspilot --model bedrock-fixture --trace
+```
+
+23 local tests passed. Fixture completed with five decisions, four tool calls, 5015 fake input tokens, 400 fake output tokens and $0.007015 simulated cost using illustrative rates. Actual AWS cost $0; no AWS calls or deployment. Debug using **OpsPilot: Debug Bedrock fixture**. Live Bedrock access, current pricing, SDK behavior and account cost protections remain unverified. No live client or CLI option exists yet.

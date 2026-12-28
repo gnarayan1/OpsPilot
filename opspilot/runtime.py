@@ -9,6 +9,7 @@ from typing import Any
 from uuid import uuid4
 from .contracts import Finish, ModelAdapter, Observation, ToolCall
 from .simulator import IncidentTools, ToolDenied
+from .cost_ledger import BudgetExceeded
 
 @dataclass(frozen=True)
 class RunLimits:
@@ -50,7 +51,12 @@ class AgentHarness:
                  tool_calls=tool_calls, estimated_cost_usd="0.00", result=asdict(result) if result else None)
             return RunResult(run_id, status, result, model_calls, tool_calls, "0.00", tuple(events))
 
-        emit("run_started", service=service, mode="synthetic_mock", limits=asdict(self.limits))
+        def record_usage() -> None:
+            snapshot = getattr(self.model, "usage_snapshot", None)
+            if snapshot is not None:
+                emit("model_usage", **snapshot())
+
+        emit("run_started", service=service, mode=getattr(self.model, "mode", "synthetic_mock"), limits=asdict(self.limits))
         if service != self.tools.service:
             return end("blocked", reason="Service outside task scope")
 
@@ -60,9 +66,14 @@ class AgentHarness:
             model_calls += 1
             try:
                 decision = self.model.decide(service, tuple(observations))
+            except BudgetExceeded as exc:
+                record_usage()
+                return end("limit_exceeded", reason=str(exc))
             except Exception as exc:
+                record_usage()
                 emit("model_error", error_type=type(exc).__name__)
                 return end("error", reason="Model adapter failed")
+            record_usage()
             if monotonic() - started >= self.limits.max_seconds:
                 return end("limit_exceeded", reason="Time budget exhausted")
             if isinstance(decision, Finish):
